@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NanoInGreen — Bioavailable nutrition. Natural preservation.</title>
-    <meta name="description" content="Deep-tech food ingredients made by a naturally occurring lactic-acid bacterium. 2× absorption vs traditional fortification. GRAS pathway. $2.5M Seed open.">
+    <title>NanoInGreen — Transforming ingredients, elevating absorption.</title>
+    <meta name="description" content="We made molecules 2.5× more effective. A bioplatform for food, pharma, animal nutrition, and cosmetics.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,11 +19,11 @@
             --gray-light: #B5B5B5;
             --gray-divider: #DDDDDD;
             --gray-bg: #FAFAFA;
+            --green-dark: #1F4D2E;
             --green: #1F6F3E;
-            --green-done: #2E8B57;
+            --green-bright: #5EC25A;
             --green-tint: #E8F3EC;
             --white: #FFFFFF;
-
             --font: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
         }
 
@@ -38,42 +38,32 @@
             overflow-x: hidden;
         }
 
-        /* Subtle dot pattern background */
         body::before {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background-image: radial-gradient(circle, rgba(31, 111, 62, 0.04) 1px, transparent 1px);
             background-size: 28px 28px;
             z-index: -1;
             pointer-events: none;
         }
 
-        .container {
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
+        .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
 
-        /* TOP BAR */
+        /* TOP BAR with LOGO */
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 24px 0 18px;
+            padding: 28px 0 22px;
             border-bottom: 1px solid var(--gray-divider);
-            font-size: 11px;
-            letter-spacing: 0.3px;
         }
 
-        .topbar-brand {
-            font-weight: 700;
+        .brand-wordmark {
+            font-size: 1.05rem;
+            font-weight: 800;
             color: var(--black);
-            letter-spacing: -0.01em;
-            font-size: 13px;
+            letter-spacing: -0.02em;
         }
 
         .topbar-meta {
@@ -81,13 +71,11 @@
             letter-spacing: 1.5px;
             text-transform: uppercase;
             font-weight: 500;
+            font-size: 11px;
         }
 
         /* HEADER */
-        header {
-            padding: 70px 0 50px;
-            text-align: left;
-        }
+        header { padding: 70px 0 50px; text-align: left; }
 
         .eyebrow {
             display: inline-flex;
@@ -100,15 +88,12 @@
             font-weight: 600;
             margin-bottom: 28px;
         }
-
         .eyebrow-dot {
-            width: 8px;
-            height: 8px;
+            width: 8px; height: 8px;
             border-radius: 50%;
             background: var(--green);
             animation: pulse 2s ease-in-out infinite;
         }
-
         @keyframes pulse {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.5; transform: scale(0.85); }
@@ -122,10 +107,7 @@
             margin-bottom: 24px;
             color: var(--black);
         }
-
-        h1 .accent {
-            color: var(--green);
-        }
+        h1 .accent { color: var(--green); }
 
         .tagline {
             font-size: 1.15rem;
@@ -133,51 +115,60 @@
             font-weight: 400;
             line-height: 1.55;
             max-width: 680px;
-            margin-bottom: 16px;
+            margin-bottom: 28px;
         }
+        .tagline strong { color: var(--black); font-weight: 600; }
 
-        .tagline strong {
-            color: var(--black);
+        /* QUICK CRED PILLS */
+        .cred-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+        .cred-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: var(--green-tint);
+            color: var(--green);
+            border-radius: 100px;
+            font-size: 0.8rem;
             font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+        .cred-pill::before {
+            content: '✓';
+            font-weight: 700;
+            font-size: 11px;
         }
 
-        .subline {
-            font-size: 0.92rem;
-            color: var(--gray-light);
-            font-weight: 400;
-            letter-spacing: 0.3px;
-            margin-bottom: 40px;
-        }
-
-        /* URGENCY / RAISE BANNER */
+        /* RAISE BANNER + PROGRESS */
         .raise-banner {
+            padding: 22px 24px;
+            background: var(--green-tint);
+            border: 1px solid var(--green);
+            border-radius: 12px;
+            margin: 36px 0;
+        }
+        .raise-row {
             display: flex;
             align-items: center;
             gap: 16px;
-            padding: 18px 22px;
-            background: var(--green-tint);
-            border: 1px solid var(--green);
-            border-radius: 10px;
-            margin: 36px 0;
+            margin-bottom: 18px;
         }
-
         .raise-icon {
             flex-shrink: 0;
-            width: 38px;
-            height: 38px;
+            width: 38px; height: 38px;
             border-radius: 50%;
             background: var(--green);
             color: var(--white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             font-weight: 800;
             font-size: 14px;
-            letter-spacing: 0.5px;
         }
-
         .raise-content { flex: 1; }
-
         .raise-main {
             font-weight: 700;
             font-size: 1rem;
@@ -185,31 +176,64 @@
             letter-spacing: -0.01em;
             margin-bottom: 2px;
         }
-
         .raise-sub {
             font-size: 0.82rem;
             color: var(--gray-mid);
             font-weight: 500;
+        }
+        .raise-closing {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-left: 8px;
+        }
+        .progress-wrap { margin-top: 4px; }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-mid);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .progress-label strong { color: var(--green); font-weight: 800; }
+        .progress-bar {
+            height: 10px;
+            background: var(--white);
+            border: 1px solid var(--green);
+            border-radius: 100px;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 20%;
+            background: linear-gradient(90deg, var(--green) 0%, var(--green-bright) 100%);
+            border-radius: 100px;
+            animation: fillIn 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            transform-origin: left;
+        }
+        @keyframes fillIn {
+            from { width: 0%; }
+            to { width: 20%; }
         }
 
         /* STATS */
         .stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 0;
             margin: 50px 0 40px;
             border-top: 1px solid var(--gray-divider);
             border-bottom: 1px solid var(--gray-divider);
         }
-
         .stat {
             padding: 28px 20px;
             text-align: left;
             border-right: 1px solid var(--gray-divider);
         }
-
         .stat:last-child { border-right: none; }
-
         .stat-value {
             font-size: 2rem;
             font-weight: 800;
@@ -218,9 +242,7 @@
             line-height: 1;
             margin-bottom: 8px;
         }
-
         .stat-value .green-text { color: var(--green); }
-
         .stat-label {
             font-size: 0.72rem;
             color: var(--gray-mid);
@@ -230,7 +252,7 @@
             line-height: 1.4;
         }
 
-        /* PRODUCTS */
+        /* SECTION TITLE */
         .section-title {
             font-size: 11px;
             color: var(--gray-mid);
@@ -240,103 +262,6 @@
             margin-bottom: 18px;
             padding-bottom: 12px;
             border-bottom: 1px solid var(--gray-divider);
-        }
-
-        .products {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 50px;
-        }
-
-        .product {
-            padding: 26px 24px;
-            background: var(--white);
-            border: 1px solid var(--gray-divider);
-            border-radius: 10px;
-            transition: all 0.25s ease;
-        }
-
-        .product:hover {
-            border-color: var(--green);
-            box-shadow: 0 6px 20px rgba(31, 111, 62, 0.08);
-            transform: translateY(-2px);
-        }
-
-        .product-name {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: var(--black);
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-        }
-
-        .product-name .nig { color: var(--green); }
-
-        .product-cat {
-            font-size: 0.7rem;
-            color: var(--gray-mid);
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: 600;
-            margin-bottom: 14px;
-        }
-
-        .product-desc {
-            font-size: 0.9rem;
-            color: var(--gray-mid);
-            line-height: 1.55;
-        }
-
-        /* MECHANISM */
-        .mechanism {
-            padding: 28px;
-            background: var(--gray-bg);
-            border-radius: 10px;
-            margin-bottom: 50px;
-        }
-
-        .mech-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--black);
-            margin-bottom: 16px;
-            letter-spacing: -0.01em;
-        }
-
-        .mech-steps {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .mech-step {
-            position: relative;
-            padding-top: 26px;
-        }
-
-        .mech-num {
-            position: absolute;
-            top: 0;
-            left: 0;
-            font-size: 10px;
-            color: var(--gray-light);
-            letter-spacing: 2px;
-            font-weight: 600;
-        }
-
-        .mech-step-title {
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: var(--black);
-            margin-bottom: 6px;
-            letter-spacing: -0.01em;
-        }
-
-        .mech-step-text {
-            font-size: 0.78rem;
-            color: var(--gray-mid);
-            line-height: 1.5;
         }
 
         /* CTA */
@@ -356,32 +281,19 @@
             font-weight: 700;
             text-decoration: none;
             text-align: center;
-            margin-bottom: 12px;
+            margin-bottom: 28px;
             letter-spacing: -0.01em;
             transition: all 0.25s ease;
             box-shadow: 0 4px 14px rgba(31, 111, 62, 0.18);
         }
-
         .cta-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 24px rgba(31, 111, 62, 0.28);
-            background: var(--green-done);
-        }
-
-        .cta-subtitle {
-            text-align: center;
-            font-size: 0.83rem;
-            color: var(--gray-mid);
-            margin-bottom: 28px;
+            background: var(--green-dark);
         }
 
         /* LINKS */
-        .links {
-            display: grid;
-            gap: 10px;
-            margin-bottom: 50px;
-        }
-
+        .links { display: grid; gap: 10px; margin-bottom: 50px; }
         .link-item {
             display: flex;
             align-items: center;
@@ -398,46 +310,34 @@
             position: relative;
             overflow: hidden;
         }
-
         .link-item::before {
             content: '';
             position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 3px;
+            left: 0; top: 0;
+            height: 100%; width: 3px;
             background: var(--green);
             transform: scaleY(0);
-            transform-origin: center;
             transition: transform 0.25s ease;
         }
-
         .link-item:hover::before { transform: scaleY(1); }
-
         .link-item:hover {
             border-color: var(--green);
             background: var(--green-tint);
             transform: translateX(3px);
         }
-
         .link-icon {
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center;
             background: var(--gray-bg);
             border-radius: 6px;
             font-size: 14px;
             flex-shrink: 0;
             transition: all 0.25s ease;
         }
-
         .link-item:hover .link-icon {
             background: var(--green);
             color: var(--white);
         }
-
         .link-text { flex: 1; }
         .link-label {
             font-size: 0.72rem;
@@ -447,13 +347,11 @@
             font-weight: 600;
             margin-bottom: 2px;
         }
-
         .link-arrow {
             color: var(--gray-light);
             font-size: 18px;
             transition: all 0.25s ease;
         }
-
         .link-item:hover .link-arrow {
             color: var(--green);
             transform: translateX(4px);
@@ -467,21 +365,7 @@
             border-radius: 12px;
             margin-bottom: 30px;
         }
-
-        .traction-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--black);
-            letter-spacing: -0.02em;
-            margin-bottom: 22px;
-        }
-
-        .traction-list {
-            list-style: none;
-            display: grid;
-            gap: 14px;
-        }
-
+        .traction-list { list-style: none; display: grid; gap: 14px; }
         .traction-list li {
             padding-left: 28px;
             position: relative;
@@ -489,29 +373,20 @@
             color: var(--gray-mid);
             line-height: 1.55;
         }
-
         .traction-list li::before {
             content: '✓';
             position: absolute;
-            left: 0;
-            top: 0;
-            width: 18px;
-            height: 18px;
+            left: 0; top: 0;
+            width: 18px; height: 18px;
             background: var(--green-tint);
             color: var(--green);
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             font-size: 11px;
             font-weight: 700;
             line-height: 1;
         }
-
-        .traction-list li strong {
-            color: var(--black);
-            font-weight: 700;
-        }
+        .traction-list li strong { color: var(--black); font-weight: 700; }
 
         /* TEAM */
         .team-grid {
@@ -520,18 +395,13 @@
             gap: 16px;
             margin-bottom: 50px;
         }
-
         .team-member {
             padding: 20px 22px;
             background: var(--gray-bg);
             border-radius: 10px;
             transition: all 0.25s ease;
         }
-
-        .team-member:hover {
-            background: var(--green-tint);
-        }
-
+        .team-member:hover { background: var(--green-tint); }
         .team-name {
             font-size: 0.95rem;
             font-weight: 700;
@@ -539,7 +409,6 @@
             letter-spacing: -0.01em;
             margin-bottom: 3px;
         }
-
         .team-role {
             font-size: 0.75rem;
             color: var(--green);
@@ -548,124 +417,70 @@
             letter-spacing: 1px;
             margin-bottom: 10px;
         }
-
         .team-creds {
             font-size: 0.8rem;
             color: var(--gray-mid);
             line-height: 1.5;
         }
 
-        /* BADGES */
-        .badges {
+        /* SUPPORTERS */
+        .supporters {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
+            gap: 12px;
             margin-bottom: 50px;
         }
-
-        .badge {
-            padding: 18px 12px;
+        .supporter {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 22px 14px;
             background: var(--white);
             border: 1px solid var(--gray-divider);
             border-radius: 10px;
-            text-align: center;
+            min-height: 110px;
+            text-decoration: none;
             transition: all 0.25s ease;
+            color: var(--green-dark);
         }
-
-        .badge:hover {
+        .supporter:hover {
             border-color: var(--green);
             background: var(--green-tint);
             transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(31, 111, 62, 0.1);
         }
-
-        .badge-icon {
-            width: 32px;
-            height: 32px;
-            margin: 0 auto 10px;
-            background: var(--green-tint);
-            color: var(--green);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 13px;
-            letter-spacing: -0.02em;
-            transition: all 0.25s ease;
-        }
-
-        .badge:hover .badge-icon {
-            background: var(--green);
-            color: var(--white);
-        }
-
-        .badge-text {
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: var(--black);
-            line-height: 1.35;
-            letter-spacing: 0.2px;
-        }
-
-        /* WHY NOW */
-        .why-now {
-            background: var(--gray-bg);
-            border-radius: 12px;
-            padding: 32px 28px;
-            margin-bottom: 50px;
-        }
-
-        .why-title {
-            font-size: 1.15rem;
+        .supporter-mark {
             font-weight: 800;
-            color: var(--black);
+            font-size: 1rem;
+            color: var(--green-dark);
             letter-spacing: -0.02em;
+            line-height: 1.1;
             margin-bottom: 6px;
         }
-
-        .why-sub {
+        .supporter-mark.uppercase {
             font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .supporter-sub {
+            font-size: 0.65rem;
             color: var(--gray-mid);
-            margin-bottom: 22px;
-        }
-
-        .why-list {
-            list-style: none;
-            display: grid;
-            gap: 14px;
-        }
-
-        .why-list li {
-            padding-left: 24px;
-            position: relative;
-            font-size: 0.9rem;
-            color: var(--gray-mid);
-            line-height: 1.55;
-        }
-
-        .why-list li::before {
-            content: '—';
-            position: absolute;
-            left: 0;
-            color: var(--green);
-            font-weight: 700;
-        }
-
-        .why-list li strong {
-            color: var(--black);
+            text-transform: uppercase;
+            letter-spacing: 1px;
             font-weight: 600;
         }
 
         /* ASK */
         .ask-box {
             text-align: center;
-            padding: 36px 28px;
+            padding: 40px 28px;
             background: var(--black);
             color: var(--white);
             border-radius: 12px;
             margin-bottom: 40px;
         }
-
         .ask-label {
             font-size: 0.7rem;
             color: var(--gray-light);
@@ -674,30 +489,18 @@
             font-weight: 600;
             margin-bottom: 14px;
         }
-
         .ask-amount {
-            font-size: 2.6rem;
+            font-size: 3rem;
             font-weight: 800;
             color: var(--white);
             letter-spacing: -0.03em;
             line-height: 1;
-            margin-bottom: 10px;
+            margin-bottom: 26px;
         }
-
         .ask-amount .green-text { color: #6FCF8C; }
-
-        .ask-desc {
-            font-size: 0.92rem;
-            color: var(--gray-light);
-            max-width: 480px;
-            margin: 0 auto 22px;
-            line-height: 1.55;
-        }
-
         .ask-use {
             display: flex;
             justify-content: center;
-            gap: 0;
             font-size: 0.78rem;
             color: var(--gray-light);
             text-transform: uppercase;
@@ -705,18 +508,12 @@
             font-weight: 500;
             flex-wrap: wrap;
         }
-
         .ask-use span {
             padding: 0 18px;
             border-right: 1px solid #333;
         }
-
         .ask-use span:last-child { border-right: none; }
-
-        .ask-use strong {
-            color: var(--white);
-            font-weight: 700;
-        }
+        .ask-use strong { color: var(--white); font-weight: 700; }
 
         /* FOOTER */
         footer {
@@ -724,24 +521,19 @@
             text-align: center;
             border-top: 1px solid var(--gray-divider);
         }
-
         .footer-brand {
-            font-size: 1rem;
+            font-size: 1.3rem;
             font-weight: 800;
             color: var(--black);
             letter-spacing: -0.02em;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
-
-        .footer-brand .green-text { color: var(--green); }
-
         .footer-tagline {
             font-size: 0.85rem;
             color: var(--gray-mid);
             margin-bottom: 18px;
             line-height: 1.5;
         }
-
         .footer-links {
             display: flex;
             gap: 20px;
@@ -749,7 +541,6 @@
             margin-top: 16px;
             flex-wrap: wrap;
         }
-
         .footer-link {
             color: var(--gray-mid);
             text-decoration: none;
@@ -757,9 +548,7 @@
             font-weight: 500;
             transition: color 0.25s ease;
         }
-
         .footer-link:hover { color: var(--green); }
-
         .footer-meta {
             margin-top: 24px;
             font-size: 0.72rem;
@@ -772,12 +561,10 @@
             .stats { grid-template-columns: 1fr; }
             .stat { border-right: none; border-bottom: 1px solid var(--gray-divider); }
             .stat:last-child { border-bottom: none; }
-            .products { grid-template-columns: 1fr; }
-            .mech-steps { grid-template-columns: repeat(2, 1fr); }
             .team-grid { grid-template-columns: 1fr; }
-            .badges { grid-template-columns: repeat(2, 1fr); }
+            .supporters { grid-template-columns: repeat(2, 1fr); }
             h1 { font-size: 2rem; }
-            .ask-amount { font-size: 2rem; }
+            .ask-amount { font-size: 2.4rem; }
             .ask-use { flex-direction: column; gap: 8px; }
             .ask-use span { border-right: none; }
             header { padding: 50px 0 30px; }
@@ -788,44 +575,62 @@
     <div class="container">
 
         <div class="topbar">
-            <div class="topbar-brand">nanoingreen</div>
-            <div class="topbar-meta">SEED · 2026</div>
+            <div class="brand-wordmark">nanoingreen</div>
+            <div class="topbar-meta">INVEST · 2026</div>
         </div>
 
         <header>
             <div class="eyebrow">
                 <span class="eyebrow-dot"></span>
-                $2.5M SEED ROUND OPEN
+                $2M ROUND OPEN
             </div>
 
-            <h1>Bioavailable nutrition.<br><span class="accent">Natural preservation.</span></h1>
+            <h1>Transforming ingredients,<br><span class="accent">elevating absorption.</span></h1>
 
             <p class="tagline">
-                A naturally occurring lactic-acid bacterium metabolizes ordinary mineral salts into nano-sized particles your gut absorbs <strong>~2× better</strong> than traditional fortification. <strong>GRAS pathway. No GMO. No synbio cliff.</strong>
+                We made molecules <strong>2.5× more effective.</strong> The bioplatform goes into <strong>food, pharma, animal nutrition, and cosmetics.</strong>
             </p>
 
-            <p class="subline">Two products live today: <strong style="color:var(--green); font-weight:700;">IroNIG</strong> (bioavailable iron) · <strong style="color:var(--green); font-weight:700;">ProNIG</strong> (natural nitrite replacement).</p>
+            <div class="cred-pills">
+                <span class="cred-pill">FDA Recognized as Safe</span>
+                <span class="cred-pill">Clinically Validated</span>
+                <span class="cred-pill">Patent Pending (U.S.)</span>
+            </div>
+
+            <p class="tagline" style="font-size:1rem; margin-bottom:10px;">
+                <strong>1 product live today: FEXX-01</strong> (bioavailable iron) — with <strong>6 more ingredients in the pipeline</strong>: zinc, selenium, magnesium, vitamin K, and others.
+            </p>
 
             <div class="raise-banner">
-                <div class="raise-icon">$</div>
-                <div class="raise-content">
-                    <div class="raise-main">$2.5M Seed — open now</div>
-                    <div class="raise-sub">$400K already raised · 100L industrial validation complete · Series A target Q4 2027</div>
+                <div class="raise-row">
+                    <div class="raise-icon">$</div>
+                    <div class="raise-content">
+                        <div class="raise-main">First $700K — discount &amp; preference. <span class="raise-closing">Closing in 10 days.</span></div>
+                    </div>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-label">
+                        <span><strong>20%</strong> already committed</span>
+                        <span>of $2M target</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
                 </div>
             </div>
 
             <div class="stats">
                 <div class="stat">
-                    <div class="stat-value"><span class="green-text">8–13×</span></div>
-                    <div class="stat-label">Capital efficiency vs sector at 100L</div>
+                    <div class="stat-value">$500K</div>
+                    <div class="stat-label">In Letter of Interest — 2 companies will buy for the next 3 yrs</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-value">10</div>
-                    <div class="stat-label">Signed LOIs · 2 binding supply contracts</div>
+                    <div class="stat-value">10+</div>
+                    <div class="stat-label">Signed LOIs</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-value">$400K</div>
-                    <div class="stat-label">Already raised · GRIDX + BIV</div>
+                    <div class="stat-value">$325K</div>
+                    <div class="stat-label">Already raised from VC investors (GRIDx &amp; Big Idea Ventures)</div>
                 </div>
             </div>
         </header>
@@ -835,7 +640,6 @@
             <a href="https://calendly.com/carolina_nanoingreen/30-minute-meeting-nanoingreen" class="cta-primary" target="_blank">
                 Book a 30-min meeting with Carolina →
             </a>
-            <p class="cta-subtitle">Founder &amp; CEO · MIT TR35 LatAm · Singularity U · Draper 2026</p>
 
             <div class="links">
                 <a href="https://youtu.be/6BiwVQzYcNE" class="link-item" target="_blank">
@@ -846,7 +650,6 @@
                     </div>
                     <div class="link-arrow">→</div>
                 </a>
-
                 <a href="https://www.nanoingreen.com" class="link-item" target="_blank">
                     <div class="link-icon">◐</div>
                     <div class="link-text">
@@ -855,7 +658,6 @@
                     </div>
                     <div class="link-arrow">→</div>
                 </a>
-
                 <a href="mailto:carolina@nanoingreen.com" class="link-item">
                     <div class="link-icon">@</div>
                     <div class="link-text">
@@ -866,58 +668,15 @@
                 </a>
             </div>
 
-            <h2 class="section-title">P R O D U C T S</h2>
-            <div class="products">
-                <div class="product">
-                    <div class="product-name">Iro<span class="nig">NIG</span></div>
-                    <div class="product-cat">Bioavailable iron</div>
-                    <p class="product-desc">Nano-iron for dairy, snacks, gummies, and beverages. ~2× absorption vs ferrous sulfate. No metallic aftertaste, no GI side effects.</p>
-                </div>
-                <div class="product">
-                    <div class="product-name">Pro<span class="nig">NIG</span></div>
-                    <div class="product-cat">Natural preservative</div>
-                    <p class="product-desc">Replaces sodium nitrite in processed meats. Same antimicrobial efficacy, clean label, no nitrosamine carcinogenicity profile.</p>
-                </div>
-            </div>
-
-            <h2 class="section-title">M E C H A N I S M</h2>
-            <div class="mechanism">
-                <div class="mech-title">A naturally occurring bacterium does the work. We don't engineer it.</div>
-                <div class="mech-steps">
-                    <div class="mech-step">
-                        <div class="mech-num">0 1</div>
-                        <div class="mech-step-title">GRAS strain</div>
-                        <div class="mech-step-text">Non-GMO lactic-acid bacterium, food-grade, naturally occurring.</div>
-                    </div>
-                    <div class="mech-step">
-                        <div class="mech-num">0 2</div>
-                        <div class="mech-step-title">Salt feed</div>
-                        <div class="mech-step-text">Ordinary mineral salts — iron, others — added to fermentation.</div>
-                    </div>
-                    <div class="mech-step">
-                        <div class="mech-num">0 3</div>
-                        <div class="mech-step-title">Nano transform</div>
-                        <div class="mech-step-text">Bacterium metabolizes salts into nano-sized particles.</div>
-                    </div>
-                    <div class="mech-step">
-                        <div class="mech-num">0 4</div>
-                        <div class="mech-step-title">2× absorption</div>
-                        <div class="mech-step-text">Gut absorbs roughly twice as well as conventional fortification.</div>
-                    </div>
-                </div>
-            </div>
-
             <h2 class="section-title">T R A C T I O N</h2>
             <div class="traction-card">
-                <div class="traction-title">Twelve months. Built, validated, signed.</div>
                 <ul class="traction-list">
-                    <li><strong>100L industrial batch completed at INTA Argentina (May 2026)</strong> — ~$6K, 4 weeks. Industry standard: $50–80K. <strong>8–13× capital efficiency.</strong></li>
-                    <li><strong>2 binding supply contracts signed</strong> — Patagonia ICE + Veglez (paid).</li>
+                    <li><strong>$500K in Letters of Interest</strong> — buying product in the next month for 3 years (2 international companies).</li>
+                    <li><strong>$325K already raised</strong> — GRIDx (Argentina) + Big Idea Ventures (NYC, U.S.).</li>
+                    <li><strong>Provisional U.S. patent filed (2025)</strong> — GRAS dossier in progress.</li>
+                    <li><strong>100L industrial batch completed</strong> (May 2026).</li>
+                    <li><strong>6+ ingredients in the pipeline</strong> — minerals, vitamins, antioxidants, and others.</li>
                     <li><strong>10 LOIs collected</strong> — Alpina (Colombia, ~$1.5B revenue), Tomorrow Foods, Keto Free, Street Bakers, Croccanto, and 5 more. Projected $1.3–2.8M Y2–3 ARR.</li>
-                    <li><strong>5 paid pilots completed</strong> · 14-name active partner pipeline.</li>
-                    <li><strong>$400K already raised</strong> — GRIDX (Argentina) + Big Idea Ventures (NYC).</li>
-                    <li><strong>Provisional US patent filed (2025)</strong> · GRAS dossier in progress.</li>
-                    <li><strong>Scale partner identified:</strong> CJ CheilJedang Korea — same fermentation operator behind Aleph Farms and listed Perfect Day CMO. 100L → 10,000L in 18 months.</li>
                 </ul>
             </div>
 
@@ -931,69 +690,49 @@
                 <div class="team-member">
                     <div class="team-name">Andrea Gómez-Zavaglia, PhD</div>
                     <div class="team-role">Co-Founder · CSO</div>
-                    <div class="team-creds">Head of CIDCA-CONICET · 100+ peer-reviewed papers · 20 yrs microbiology</div>
-                </div>
-                <div class="team-member">
-                    <div class="team-name">Esteban Gerbino, PhD</div>
-                    <div class="team-role">Co-Founder · CTO</div>
-                    <div class="team-creds">h-index 22 · 37 papers · 15 yrs applied microbiology</div>
-                </div>
-                <div class="team-member">
-                    <div class="team-name">Liliana Kunz</div>
-                    <div class="team-role">Co-Founder · Tech Transfer &amp; Regulatory</div>
-                    <div class="team-creds">15 yrs CONICET tech-transfer · LATAM regulatory architect</div>
-                </div>
-                <div class="team-member">
-                    <div class="team-name">Nina Gagliarini, PhD</div>
-                    <div class="team-role">R&amp;D Lead</div>
-                    <div class="team-creds">PhD Food Microbiology · 8 yrs biotech R&amp;D · biogenic strain optimization</div>
-                </div>
-                <div class="team-member">
-                    <div class="team-name">Diego Zuñiga</div>
-                    <div class="team-role">Co-Founder · Business Dev</div>
-                    <div class="team-creds">International sales &amp; strategic alliances</div>
+                    <div class="team-creds">200+ publications · 7+ patents · 25 years of experience developing ingredients</div>
                 </div>
             </div>
 
-            <h2 class="section-title">R E C O G N I T I O N</h2>
-            <div class="badges">
-                <div class="badge">
-                    <div class="badge-icon">TR35</div>
-                    <div class="badge-text">MIT Technology Review LatAm</div>
-                </div>
-                <div class="badge">
-                    <div class="badge-icon">SU</div>
-                    <div class="badge-text">Singularity University</div>
-                </div>
-                <div class="badge">
-                    <div class="badge-icon">D26</div>
-                    <div class="badge-text">Draper University 2026</div>
-                </div>
-                <div class="badge">
-                    <div class="badge-icon">BIV</div>
-                    <div class="badge-text">Big Idea Ventures NYC</div>
-                </div>
-            </div>
-
-            <h2 class="section-title">W H Y &nbsp;&nbsp; N O W</h2>
-            <div class="why-now">
-                <div class="why-title">The window is open. Iron deficiency, GLP-1, nitrite-free meats.</div>
-                <div class="why-sub">Three simultaneous tailwinds — and we have GRAS-pathway product ready.</div>
-                <ul class="why-list">
-                    <li><strong>2B+ people are iron-deficient globally.</strong> Existing fortification absorbs poorly and tastes metallic. IroNIG fixes both.</li>
-                    <li><strong>30M+ on GLP-1 drugs today, 120M+ by 2030.</strong> Reduced food intake means every gram must deliver more bioavailable nutrition.</li>
-                    <li><strong>Sodium nitrite is on the regulatory clock</strong> across the EU and California. ProNIG replaces it without losing antimicrobial efficacy.</li>
-                    <li><strong>No GMO label, no synbio regulatory cliff.</strong> The bacterium does the work — not genetic engineering. GRAS pathway is real and tractable.</li>
-                    <li><strong>8–13× capital efficiency proven at 100L</strong> ($6K vs industry $50–80K). That math compounds at every subsequent scale-up.</li>
-                    <li><strong>Asset-light playbook:</strong> CJ CheilJedang Korea for industrial fermentation, INTA Argentina for lab validation. No capex tower.</li>
-                    <li><strong>Closest comp is Lallemand / Chr. Hansen postbiotic production</strong> — not Perfect Day / Motif precision fermentation. Different risk profile entirely.</li>
-                </ul>
+            <h2 class="section-title">S U P P O R T E D &nbsp; B Y</h2>
+            <div class="supporters">
+                <a href="https://es.gridexponential.com" class="supporter" target="_blank">
+                    <div class="supporter-mark">GridX</div>
+                    <div class="supporter-sub">Grid Exponential</div>
+                </a>
+                <a href="https://bigideaventures.com" class="supporter" target="_blank">
+                    <div class="supporter-mark uppercase">Big Idea</div>
+                    <div class="supporter-sub">Ventures · NYC</div>
+                </a>
+                <a href="https://forwardfooding.com/foodtech500/" class="supporter" target="_blank">
+                    <div class="supporter-mark uppercase">FoodTech 500</div>
+                    <div class="supporter-sub">Forward Fooding</div>
+                </a>
+                <a href="https://startlife.nl" class="supporter" target="_blank">
+                    <div class="supporter-mark">StartLife</div>
+                    <div class="supporter-sub">Wageningen, NL</div>
+                </a>
+                <a href="https://www.gistnetwork.org/catalyst-pitch-competition" class="supporter" target="_blank">
+                    <div class="supporter-mark uppercase">GIST</div>
+                    <div class="supporter-sub">Catalyst · U.S. Dept of State</div>
+                </a>
+                <a href="https://www.nestlehealthscience.us/stories/nestle-health-science-and-food-and-nutrition-innovation-institute-friedman-school-tufts" class="supporter" target="_blank">
+                    <div class="supporter-mark uppercase">Nestlé × Tufts</div>
+                    <div class="supporter-sub">Innovation Finalist</div>
+                </a>
+                <a href="https://www.nestle.cl/media/pressreleases/allpressreleases/startup-del-ano-2025-nanoingreen-recibe-mencion-foodtech-de-nestle-latam" class="supporter" target="_blank">
+                    <div class="supporter-mark uppercase">Nestlé R&amp;D</div>
+                    <div class="supporter-sub">Startup of the Year · LatAm</div>
+                </a>
+                <a href="https://technologyreview.es/article/carolina-aguila-chile-32/" class="supporter" target="_blank">
+                    <div class="supporter-mark uppercase">MIT TR35</div>
+                    <div class="supporter-sub">Innovators U35 · LatAm</div>
+                </a>
             </div>
 
             <div class="ask-box">
                 <div class="ask-label">T H E &nbsp; A S K</div>
-                <div class="ask-amount"><span class="green-text">$2.5M</span> Seed</div>
-                <p class="ask-desc">18–24 months runway to 3 reproducible 100L batches, GRAS submission, 10,000L scale at CJ Korea, and the first Tier-1 CPG JDA.</p>
+                <div class="ask-amount"><span class="green-text">$2M</span></div>
                 <div class="ask-use">
                     <span><strong>47%</strong> R&amp;D + Regulatory</span>
                     <span><strong>30%</strong> IP + Scaling</span>
@@ -1004,13 +743,15 @@
         </main>
 
         <footer>
-            <div class="footer-brand">nano<span class="green-text">in</span>green</div>
-            <div class="footer-tagline">Deep-tech food ingredients made by a naturally occurring bacterium.<br>Bioavailable nutrition. Natural preservation.</div>
+            <div class="footer-brand">nanoingreen</div>
+            <div class="footer-tagline">Transforming ingredients. Elevating absorption.<br>A bioplatform for food, pharma, animal nutrition, and cosmetics.</div>
             <div class="footer-links">
                 <a href="https://www.nanoingreen.com" class="footer-link" target="_blank">nanoingreen.com</a>
                 <a href="mailto:carolina@nanoingreen.com" class="footer-link">carolina@nanoingreen.com</a>
                 <a href="https://calendly.com/carolina_nanoingreen/30-minute-meeting-nanoingreen" class="footer-link" target="_blank">Book a call</a>
                 <a href="https://youtu.be/6BiwVQzYcNE" class="footer-link" target="_blank">Watch the demo</a>
+                <a href="https://www.linkedin.com/company/nanoingreen/" class="footer-link" target="_blank">LinkedIn</a>
+                <a href="https://www.instagram.com/nanoingreen/" class="footer-link" target="_blank">Instagram</a>
             </div>
             <div class="footer-meta">© 2026 NanoInGreen · GRAS-pathway · Non-GMO · Patent pending</div>
         </footer>
